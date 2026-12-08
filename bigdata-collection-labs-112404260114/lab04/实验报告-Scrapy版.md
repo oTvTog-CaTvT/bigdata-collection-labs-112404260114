@@ -24,7 +24,7 @@
 - `scrapy list` 的结果：`tangshi`。
 
 **截图：** 版本、工程目录和爬虫名称。
-![alt text](1.png)
+![alt text](images/1.png)
 
 【在此插入截图：Terminal中 `python --version`、`scrapy version`、`scrapy list` 的输出，以及 `ls` 显示 scrapy.cfg、data、logs、shici】
 
@@ -63,9 +63,9 @@
 ```
 
 **截图：** 一个真实HTML节点、关键XPath和10组名称作者输出。
-![alt text](image.png)
-![alt text](image-1.png)
-![alt text](image-2.png)
+![alt text](images/image.png)
+![alt text](images/image-1.png)
+![alt text](images/image-2.png)
 
 【在此插入截图：浏览器开发者工具中的 span 节点 + `shici/spiders/tangshi.py` 第一阶段三个XPath + 终端或 `logs/phase1.log` 中10组名称作者输出】
 
@@ -79,8 +79,8 @@
 - 解释 `print()` 和 `yield` 的区别：`print()` 只是把内容打印到屏幕，数据仍然留在函数里，Scrapy 的导出器和管道拿不到；`yield item` 把这一条结构化数据交给Scrapy引擎，导出器才能把它写入CSV/JSON、管道才能入库。`yield` 写在循环里每次输出一条，不会像 `return` 那样在第一首时就结束整个函数。
 
 **截图：** Item定义和输出代码。
-![alt text](image-3.png)
-![alt text](4.png)
+![alt text](images/image-3.png)
+![alt text](images/4.png)
 
 【在此插入截图：`shici/items.py` 的四个 Field 声明 + `tangshi.py` 第二阶段 `yield item` 代码块】
 
@@ -115,9 +115,9 @@
 ```
 
 **截图：** 实际表头、pandas回读结果及统计。
-![alt text](image-5.png)
-![alt text](image-9.png)
-![alt text](image-7.png)
+![alt text](images/image-5.png)
+![alt text](images/image-9.png)
+![alt text](images/image-7.png)
 
 【在此插入截图：`data/tangshi_list.csv` 表头与前几行 + Notebook“列表CSV核对”单元的 `print(list_df)`、记录数、缺失数与断言通过输出 + `logs/phase2.log` 的 `item_scraped_count: 10`】
 
@@ -135,7 +135,7 @@
 - 本阶段在哪里输出完整Item，列表回调中原有的 `yield item` 怎样处理：删除第二阶段 `parse()` 末尾的 `yield item`，改为 `yield scrapy.Request(...)`；只在 `parse_detail()` 末尾、补上 `content` 后 `yield item` 一次。否则会同时输出“只有名称作者”和“含正文”两组共20条记录。
 
 **截图：** 发出Request、传递meta、接收meta及输出Item的代码。
-![alt text](4-1.png)
+![alt text](images/4-1.png)
 
 【在此插入截图：`parse()` 中 `yield scrapy.Request(url, meta={"kk": item}, callback=self.parse_detail)` 与 `parse_detail()` 中 `item = response.meta["kk"]`、`yield item`】
 
@@ -163,9 +163,9 @@
 说明：JSON输出顺序为哥舒歌、问刘十九、山中送别……行宫，与列表顺序不同，这是详情请求并发完成顺序不同造成的正常现象；按名称对应网页核对，不按行号猜身份。
 
 **截图：** 正文HTML、解析代码、统计和3首诗的网页与结果对照。
-![alt text](image-8.png)
-![alt text](4-2.png)
-![alt text](image-6.png)
+![alt text](images/image-8.png)
+![alt text](images/4-2.png)
+![alt text](images/image-6.png)
 
 【在此插入截图：详情页 contson 节点HTML + `string((//div[@class='contson'])[1])` 与清洗代码 + Notebook“详情JSON核对”单元的记录数/缺失数断言通过 + 行宫、山中送别、登鹳雀楼三首网页与JSON对照】
 
@@ -186,8 +186,8 @@
 - 表中id的作用：`id INT PRIMARY KEY AUTO_INCREMENT` 是自增主键，每行唯一标识、便于按插入顺序查看（`ORDER BY id DESC LIMIT 10` 取最后10条）；INSERT时不用自己填，由数据库自动分配。
 
 **截图：** 配置（密码打码）、建表及本轮入库前条数。
-![alt text](image-10.png)
-![alt text](image-11.png)
+![alt text](images/image-10.png)
+![alt text](images/image-11.png)
 
 【在此插入截图：`settings.py` 中 MYSQL_DB_* 配置（密码打码）+ Notebook“数据库准备”单元的建表语句与 `本轮入库前条数： 0`】
 
@@ -213,8 +213,8 @@ self.db_conn.commit()
 ```
 
 **截图：** 管道代码、参数化SQL及启用配置。
-![alt text](image-12.png)
-![alt text](image-13.png)
+![alt text](images/image-12.png)
+![alt text](images/image-13.png)
 
 【在此插入截图：`shici/pipelines.py` 的 MySQLPipeline 三个方法 + `settings.py` 中启用 `shici.pipelines.MySQLPipeline: 300`】
 
@@ -240,8 +240,8 @@ self.db_conn.commit()
 ```
 
 **截图：** 前后计数与逐字段比较结果。
-![alt text](image-11-1.png)
-![alt text](image-14.png)
+![alt text](images/image-11-1.png)
+![alt text](images/image-14.png)
 
 【在此插入截图：Notebook“本轮入库核对”单元的 `入库前/入库后/本轮新增` 输出和 `验证通过` 行 + `logs/phase4.log` 的 `item_scraped_count: 10` 与无ERROR】
 

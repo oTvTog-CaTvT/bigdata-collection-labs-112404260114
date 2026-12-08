@@ -95,5 +95,5 @@ LOG_LEVEL = "INFO"
 MYSQL_DB_HOST = "mysql"
 MYSQL_DB_PORT = 3306
 MYSQL_DB_USER = "student"
-MYSQL_DB_PASSWORD = "123456"
+MYSQL_DB_PASSWORD = "******"  # 提交时打码，运行前请填写教学账号密码
 MYSQL_DB_NAME = "smartpark_lab"
